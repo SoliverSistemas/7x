@@ -10,10 +10,20 @@ def get_properties():
     prop_type = request.args.get('type', '')
     purpose = request.args.get('purpose', '')
     city = request.args.get('city', '')
+    neighborhood = request.args.get('neighborhood', '')
     min_price = request.args.get('min_price', None)
     max_price = request.args.get('max_price', None)
     bedrooms = request.args.get('bedrooms', None)
+    suites = request.args.get('suites', None)
+    bathrooms = request.args.get('bathrooms', None)
+    garage = request.args.get('garage', None)
+    min_area = request.args.get('min_area', None)
+    max_area = request.args.get('max_area', None)
+    financeable = request.args.get('financeable', None)
+    exchange = request.args.get('exchange', None)
+    furnished = request.args.get('furnished', None)
     sort_by = request.args.get('sort', 'recent')
+    category = request.args.get('category', '')
 
     result = PropertyRepository.filter(
         search_query=query,
@@ -22,8 +32,18 @@ def get_properties():
         min_price=min_price,
         max_price=max_price,
         bedrooms=bedrooms,
+        suites=suites,
+        bathrooms=bathrooms,
+        garage=garage,
+        min_area=min_area,
+        max_area=max_area,
         city=city,
-        sort_by=sort_by
+        neighborhood=neighborhood,
+        financeable=financeable,
+        exchange=exchange,
+        furnished=furnished,
+        sort_by=sort_by,
+        category=category
     )
 
     return jsonify({

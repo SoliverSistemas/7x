@@ -85,14 +85,14 @@
                         <form id="catalog-filter-form" action="{{ url_for('properties.list_properties') }}" method="GET">
                             <input type="hidden" name="category" id="filter-category" value="{{ current_filters.category }}">
 
-                            <!-- Busca por palavra-chave -->
+                            <!-- Busca por código do imóvel -->
                             <div class="sidebar-group">
-                                <label class="sidebar-label">Palavra-chave</label>
+                                <label class="sidebar-label">Código do imóvel</label>
                                 <div class="sidebar-search-wrap">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                                     <input type="text" name="q" id="filter-q"
                                            class="sidebar-input sidebar-search-input"
-                                           placeholder="Vista, piscina, bairro..."
+                                           placeholder="Digite o código..."
                                            value="{{ current_filters.query }}">
                                 </div>
                             </div>
@@ -234,16 +234,16 @@
                                 <div class="sidebar-price-row">
                                     <div class="sidebar-price-input-wrap">
                                         <span>Mín</span>
-                                        <input type="number" name="min_price" id="filter-min-price"
+                                        <input type="text" inputmode="numeric" name="min_price" id="filter-min-price"
                                                class="sidebar-price-input"
-                                               placeholder="0" value="{{ current_filters.min_price }}" min="0">
+                                               placeholder="R$1.000.000" value="{{ current_filters.min_price }}">
                                     </div>
                                     <div class="sidebar-price-sep">—</div>
                                     <div class="sidebar-price-input-wrap">
                                         <span>Máx</span>
-                                        <input type="number" name="max_price" id="filter-max-price"
+                                        <input type="text" inputmode="numeric" name="max_price" id="filter-max-price"
                                                class="sidebar-price-input"
-                                               placeholder="Sem limite" value="{{ current_filters.max_price }}" min="0">
+                                               placeholder="Sem limite" value="{{ current_filters.max_price }}">
                                     </div>
                                 </div>
                             </div>
@@ -550,6 +550,23 @@
             debounce = setTimeout(() => form.submit(), 650);
         });
     }
+
+    /* ── Formatação de dígitos nos campos de preço (ex: 1.000.000) ── */
+    function formatPriceDigits(el) {
+        const raw = el.value.replace(/\D/g, '');
+        if (!raw) {
+            el.value = '';
+            return;
+        }
+        el.value = parseInt(raw, 10).toLocaleString('pt-BR');
+    }
+    ['filter-min-price', 'filter-max-price'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            formatPriceDigits(el);
+            el.addEventListener('input', () => formatPriceDigits(el));
+        }
+    });
 
     /* ── Auto-submit on select change ── */
     ['filter-type', 'filter-city', 'filter-neighborhood', 'filter-sort'].forEach(id => {

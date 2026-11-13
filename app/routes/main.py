@@ -14,7 +14,7 @@ _LANCAMENTOS_STATIC = [
         'slug': 'eden-residences',
         'name': 'Eden Residences',
         'tagline': 'Onde a arquitetura encontra o céu',
-        'location': 'Itaim Bibi · São Paulo',
+        'location': 'Ipanema · Rio de Janeiro',
         'type': 'Alto Padrão',
         'status': 'Lançamento',
         'units': '48 unidades',
@@ -26,7 +26,7 @@ _LANCAMENTOS_STATIC = [
         'slug': 'sky-penthouse',
         'name': 'Sky Penthouse',
         'tagline': 'O topo redefinido',
-        'location': 'Jardins · São Paulo',
+        'location': 'Leblon · Rio de Janeiro',
         'type': 'Cobertura',
         'status': 'Pré-lançamento',
         'units': '12 unidades exclusivas',
@@ -38,7 +38,7 @@ _LANCAMENTOS_STATIC = [
         'slug': 'villa-serena',
         'name': 'Villa Serena',
         'tagline': 'Privacidade absoluta. Sofisticação total.',
-        'location': 'Morumbi · São Paulo',
+        'location': 'Barra da Tijuca · Rio de Janeiro',
         'type': 'Casa de Alto Padrão',
         'status': 'Breve',
         'units': '6 residências',
@@ -128,7 +128,7 @@ def links():
         'site': os.environ.get('LINK_SITE_URL') or current_app.config.get('LINK_SITE_URL', '/'),
         'instagram': os.environ.get('LINK_INSTAGRAM_URL') or current_app.config.get('LINK_INSTAGRAM_URL', 'https://instagram.com/7xpatrimonial'),
         'tiktok': os.environ.get('LINK_TIKTOK_URL') or current_app.config.get('LINK_TIKTOK_URL', 'https://tiktok.com/@7xpatrimonial'),
-        'whatsapp': os.environ.get('LINK_WHATSAPP_URL') or current_app.config.get('LINK_WHATSAPP_URL', 'https://wa.me/5511999997777')
+        'whatsapp': os.environ.get('LINK_WHATSAPP_URL') or current_app.config.get('LINK_WHATSAPP_URL', 'https://wa.me/5521990570909')
     }
     return render_template('main/links.html', links=links_data)
 

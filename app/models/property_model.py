@@ -1,6 +1,7 @@
 from app.models.db_models import Property, PropertyCategory, AgentProfile
 from app import db, cache
 import math
+import re
 
 class PropertyRepository:
     """
@@ -144,6 +145,21 @@ class PropertyRepository:
         prop = Property.query.filter_by(slug=slug).first()
         return prop.to_dict() if prop else None
 
+    @staticmethod
+    def _parse_price(val):
+        if val is None or val == "":
+            return None
+        if isinstance(val, (int, float)):
+            return float(val)
+        s = str(val).strip()
+        if not s:
+            return None
+        if ',' in s:
+            s = re.sub(r'[^\d,]', '', s).replace(',', '.')
+        else:
+            s = re.sub(r'\D', '', s)
+        return float(s) if s else None
+
     @classmethod
     def filter(cls, page=1, per_page=12, search_query="", prop_type="", purpose="", min_price=None, max_price=None,
                bedrooms=None, suites=None, bathrooms=None, garage=None,
@@ -158,10 +174,14 @@ class PropertyRepository:
             query = query.filter(db.func.lower(Property.calculated_category) == category.lower())
 
         if search_query:
-            q = f"%{search_query.lower()}%"
+            raw_q = search_query.strip().lower()
+            clean_ref = re.sub(r'^(ref\.?\s*|#)', '', raw_q).strip()
+            q = f"%{raw_q}%"
+            q_ref = f"%{clean_ref}%" if clean_ref else q
             query = query.filter(
+                (db.func.lower(Property.reference).like(q_ref)) |
+                (db.func.lower(Property.id).like(q_ref)) |
                 (db.func.lower(Property.title).like(q)) |
-                (db.func.lower(Property.reference).like(q)) |
                 (db.func.lower(Property.neighborhood).like(q)) |
                 (db.func.lower(Property.city).like(q)) |
                 (db.func.lower(Property.type).like(q)) |
@@ -180,17 +200,13 @@ class PropertyRepository:
         if neighborhood and neighborhood.lower() != "todos":
             query = query.filter(db.func.lower(Property.neighborhood) == neighborhood.lower())
 
-        if min_price is not None and min_price != "":
-            try:
-                query = query.filter(Property.price >= float(min_price))
-            except (ValueError, TypeError):
-                pass
+        parsed_min_price = cls._parse_price(min_price)
+        if parsed_min_price is not None:
+            query = query.filter(Property.price >= parsed_min_price)
 
-        if max_price is not None and max_price != "":
-            try:
-                query = query.filter(Property.price <= float(max_price))
-            except (ValueError, TypeError):
-                pass
+        parsed_max_price = cls._parse_price(max_price)
+        if parsed_max_price is not None:
+            query = query.filter(Property.price <= parsed_max_price)
 
         if bedrooms is not None and bedrooms != "":
             try:

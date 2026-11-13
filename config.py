@@ -19,16 +19,16 @@ class Config:
     TEMPLATES_FOLDER = 'templates'
     SITE_NAME = os.environ.get('SITE_NAME') or '7X Imóveis'
     SITE_SLOGAN = os.environ.get('SITE_SLOGAN') or 'Seu imóvel ideal com inteligência e exclusividade'
-    CONTACT_PHONE = os.environ.get('CONTACT_PHONE') or '(11) 99999-7777'
+    CONTACT_PHONE = os.environ.get('CONTACT_PHONE') or '(21) 99057-0909'
     CONTACT_PHONE_2 = os.environ.get('CONTACT_PHONE_2') or ''
     CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL') or 'contato@7ximoveis.com.br'
-    CONTACT_ADDRESS = os.environ.get('CONTACT_ADDRESS') or 'Av. Paulista, 1000 - Bela Vista, São Paulo - SP'
+    CONTACT_ADDRESS = os.environ.get('CONTACT_ADDRESS') or 'Avenida Embaixador Abelardo Bueno, 1 - sala 623, Jacarepaguá - Rio de Janeiro/RJ, 22775-040'
 
     # Social & Direct Links (/links route) - Configurados via .env
     LINK_SITE_URL = os.environ.get('LINK_SITE_URL') or '/'
     LINK_INSTAGRAM_URL = os.environ.get('LINK_INSTAGRAM_URL') or 'https://instagram.com/7xpatrimonial'
     LINK_TIKTOK_URL = os.environ.get('LINK_TIKTOK_URL') or 'https://tiktok.com/@7xpatrimonial'
-    LINK_WHATSAPP_URL = os.environ.get('LINK_WHATSAPP_URL') or 'https://wa.me/5511999997777'
+    LINK_WHATSAPP_URL = os.environ.get('LINK_WHATSAPP_URL') or 'https://wa.me/5521990570909'
     LINK_WHATSAPP_URL_2 = os.environ.get('LINK_WHATSAPP_URL_2') or ''
 
     # Tecimob API Integration (https://swagger.tecimob.com.br)

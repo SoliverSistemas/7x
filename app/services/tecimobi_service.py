@@ -219,8 +219,8 @@ class TecimobService:
         state_obj = city_obj.get('state') or {}
 
         neighborhood_name = nbhood.get('name', 'Centro')
-        city_name = city_obj.get('name', 'São Paulo')
-        state_acronym = state_obj.get('acronym', 'SP')
+        city_name = city_obj.get('name', 'Rio de Janeiro')
+        state_acronym = state_obj.get('acronym', 'RJ')
         street = item.get('street_address') or ''
         number = item.get('street_number') or ''
         address_full = f"{street}, {number}".strip(', ') if street else 'Endereço não informado'
@@ -341,7 +341,7 @@ class TecimobService:
 
         agent = {
             'name': user.get('name') or 'Atendimento 7X Imóveis',
-            'phone': cellphone or '(11) 99999-7777',
+            'phone': cellphone or '(21) 99057-0909',
             'email': user.get('email') or 'contato@7ximoveis.com.br',
             'creci': user.get('creci') or '',
             'avatar_url': user.get('file_url') or ''

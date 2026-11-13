@@ -18,82 +18,82 @@
   const AXES = ['Valorização','Liquidez','Infraestrutura','Gastronomia','Segurança','Exclusividade'];
 
   const NEIGHBORHOODS = {
-    itaim: {
-      name: 'Itaim Bibi',
+    ipanema: {
+      name: 'Ipanema',
       badge: 'Premium',
-      desc: 'Epicentro financeiro e gastronômico de São Paulo. Alta demanda por locação corporativa e residencial. Valorização consistente e liquidez acima da média do mercado paulistano.',
+      desc: 'Ícone da Zona Sul carioca entre o mar e a Lagoa. Alta demanda por locação corporativa e residencial. Valorização consistente e liquidez acima da média do mercado do Rio de Janeiro.',
       scores: [88, 95, 92, 97, 85, 88], // [Valorização, Liquidez, Infra, Gastro, Seg, Exclus]
       score7x: 92,
       price: 'R$ 22.000',
       apprec: '+67%',
       apprecPct: 67,
-      tags: ['Alta Liquidez','Corporativo','Luxo Urbano','Gastronomia Top','FIPE+'],
+      tags: ['Alta Liquidez','Zona Sul','Luxo Urbano','Gastronomia Top','Orla'],
     },
-    jardins: {
-      name: 'Jardins',
+    leblon: {
+      name: 'Leblon',
       badge: 'Ultra Luxo',
-      desc: 'O bairro mais exclusivo de São Paulo. Endereço icônico, boutiques internacionais e residências de alto padrão que raramente chegam ao mercado. Demanda sempre supera a oferta.',
+      desc: 'O bairro mais exclusivo do Rio de Janeiro. Endereço icônico, boutiques internacionais e residências de alto padrão que raramente chegam ao mercado. Demanda sempre supera a oferta.',
       scores: [82, 78, 96, 99, 92, 99],
       score7x: 96,
       price: 'R$ 25.000',
       apprec: '+58%',
       apprecPct: 58,
-      tags: ['Ultra Exclusivo','Moda & Cultura','Raridade de Oferta','Turismo de Luxo','Status'],
+      tags: ['Ultra Exclusivo','Gastronomia & Cultura','Raridade de Oferta','Praia','Status'],
     },
-    moema: {
-      name: 'Moema',
+    barra: {
+      name: 'Barra da Tijuca',
       badge: 'Residencial',
-      desc: 'Perfil residencial familiar e verde. Parques, restaurantes premiados e escolas de elite. Excelente custo-benefício em relação aos vizinhos premium com valorização acelerada.',
+      desc: 'Condomínios clube, segurança 24h e infraestrutura completa. Escolas internacionais, shoppings e ampla área verde com excelente custo-benefício e valorização acelerada.',
       scores: [79, 82, 88, 88, 89, 75],
       score7x: 84,
       price: 'R$ 18.000',
       apprec: '+71%',
       apprecPct: 71,
-      tags: ['Familiar','Parques','Escolas Elite','Custo-Benefício','Verde Urbano'],
+      tags: ['Familiar','Condomínios Clube','Escolas Elite','Custo-Benefício','Praia'],
     },
-    pinheiros: {
-      name: 'Pinheiros',
+    botafogo: {
+      name: 'Botafogo',
       badge: 'Cultural',
-      desc: 'Bairro vibrante e criativo com ascensão rápida de valor. Público jovem de alta renda, cultural e sofisticado. Forte demanda por locação de curta e longa duração.',
+      desc: 'Bairro vibrante e criativo com ascensão rápida de valor. Vista para o Pão de Açúcar, polos corporativos e gastronomia premiada. Forte demanda por locação de curta e longa duração.',
       scores: [85, 88, 85, 93, 76, 72],
       score7x: 83,
       price: 'R$ 16.000',
       apprec: '+82%',
       apprecPct: 82,
-      tags: ['Cultural','Jovem & Criativo','Valorização Rápida','Gastronomia Cult','Bike-Friendly'],
+      tags: ['Cultural','Corporativo','Valorização Rápida','Gastronomia Cult','Metrô'],
     },
-    altopinheiros: {
-      name: 'Alto de Pinheiros',
+    joa: {
+      name: 'Joá',
       badge: 'Residencial Nobre',
-      desc: 'Tranquilidade e privacidade em casas grandes e arborizado. Distante do tráfego intenso, com ruas largas e vizinhança discreta. Perfil de família que valoriza silêncio e espaço.',
+      desc: 'Tranquilidade e privacidade em casas cinematográficas entre o mar e a montanha. Ruas reservadas, vista oceânica e vizinhança discreta para quem valoriza silêncio e exclusividade.',
       scores: [75, 70, 80, 70, 94, 88],
       score7x: 80,
       price: 'R$ 20.000',
       apprec: '+55%',
       apprecPct: 55,
-      tags: ['Privacidade','Casas Grandes','Arborizado','Silencioso','Família'],
+      tags: ['Privacidade','Casas de Luxo','Vista Mar','Silencioso','Exclusivo'],
     },
-    vnc: {
-      name: 'Vila Nova Conceição',
+    lagoa: {
+      name: 'Lagoa',
       badge: 'Escasso & Nobre',
-      desc: 'O bairro com menor oferta de imóveis nobres em SP. Adjacente ao Ibirapuera e ao Itaim, concentra embaixadores, executivos e celebrities em muros altos e ruas sem saída.',
+      desc: 'Um dos endereços com menor oferta de imóveis nobres no RJ. Contornando a Lagoa Rodrigo de Freitas, reúne imóveis icônicos com vista panorâmica e acesso imediato à Zona Sul.',
       scores: [90, 68, 88, 85, 96, 97],
       score7x: 94,
       price: 'R$ 24.000',
       apprec: '+63%',
       apprecPct: 63,
-      tags: ['Máxima Discrição','Ibirapuera','Raridade Absoluta','VIP','Embassy Row'],
+      tags: ['Máxima Discrição','Vista Lagoa','Raridade Absoluta','VIP','Alto Padrão'],
     },
-    morumbi: {
-      name: 'Morumbi',
+    recreio: {
+      name: 'Recreio',
       badge: 'Mansões',
-      desc: 'Terrenos amplos, mansões e condomínios fechados com segurança máxima. Endereço histórico da elite paulistana. Valorização estável e demanda por locação de alto ticket.',
+      desc: 'Terrenos amplos, casas contemporâneas e condomínios fechados com segurança máxima na Zona Oeste do Rio. Valorização consistente e excelente qualidade de vida junto à natureza.',
       scores: [72, 65, 78, 65, 97, 85],
       score7x: 78,
       price: 'R$ 15.000',
       apprec: '+48%',
       apprecPct: 48,
-      tags: ['Condomínios Fechados','Mansões','Segurança Máxima','Terrenos Amplos','Privê'],
+      tags: ['Condomínios Fechados','Mansões','Segurança Máxima','Terrenos Amplos','Natureza'],
     },
   };
 
@@ -103,14 +103,14 @@
   }
 
   /* ─── STATE ──────────────────────────────────────────────────────────── */
-  let current = 'itaim';
-  let target  = 'itaim';
+  let current = 'ipanema';
+  let target  = 'ipanema';
   let animProgress = 1; // 0→1 morph
   let animRAF = null;
-  let fromScores = [...NEIGHBORHOODS['itaim'].scores];
-  let toScores   = [...NEIGHBORHOODS['itaim'].scores];
-  let fromScore7x = NEIGHBORHOODS['itaim'].score7x;
-  let toScore7x   = NEIGHBORHOODS['itaim'].score7x;
+  let fromScores = [...NEIGHBORHOODS['ipanema'].scores];
+  let toScores   = [...NEIGHBORHOODS['ipanema'].scores];
+  let fromScore7x = NEIGHBORHOODS['ipanema'].score7x;
+  let toScore7x   = NEIGHBORHOODS['ipanema'].score7x;
 
   /* ─── CANVAS SETUP ───────────────────────────────────────────────────── */
   const canvas = document.getElementById('nbr-radar-canvas');
@@ -390,14 +390,14 @@
     const io = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) {
         resizeCanvas();
-        updateDetail('itaim');
+        updateDetail('ipanema');
         io.disconnect();
       }
     }, { threshold: 0.15 });
     io.observe(section);
   } else {
     resizeCanvas();
-    updateDetail('itaim');
+    updateDetail('ipanema');
   }
 
 })();

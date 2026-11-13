@@ -7,12 +7,12 @@
 
     <!-- Meta Description dinâmica por página -->
     {% block meta_description %}
-    <meta name="description" content="7X Imóveis - Encontre apartamentos, casas e coberturas de luxo com atendimento exclusivo em São Paulo.">
+    <meta name="description" content="7X Imóveis - Encontre apartamentos, casas e coberturas de luxo com atendimento exclusivo no Rio de Janeiro.">
     {% endblock %}
 
     <!-- Open Graph / Social Media -->
     <meta property="og:title" content="{% block og_title %}{{ site_name }} | {{ site_slogan }}{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}7X Patrimonial — Imóveis de alto padrão em São Paulo. Atendimento exclusivo para compra, venda e aluguel.{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}7X Patrimonial — Imóveis de alto padrão no Rio de Janeiro. Atendimento exclusivo para compra, venda e aluguel.{% endblock %}">
     <meta property="og:type" content="website">
     <meta property="og:image" content="{% block og_image %}{{ url_for('static', filename='img/editorial_luxury.jpg', _external=True) }}{% endblock %}">
     <meta property="og:locale" content="pt_BR">
@@ -205,7 +205,7 @@
                     
                     <div class="form-group">
                         <label class="form-label">Telefone / WhatsApp *</label>
-                        <input type="tel" name="phone" class="form-control" placeholder="(11) 99999-9999" required>
+                        <input type="tel" name="phone" class="form-control" placeholder="(21) 99999-9999" required>
                     </div>
 
                     <div class="form-group">
@@ -248,7 +248,7 @@
                     <a href="{{ url_for('main.index') }}" class="brand-logo footer-brand-logo" aria-label="7x Patrimonial - Página inicial">
                         <span class="brand-mark">7x</span><span class="brand-name">patrimonial</span>
                     </a>
-                    <p>{{ site_slogan }}. Conectamos pessoas aos melhores investimentos e lares de alto padrão em São Paulo.</p>
+                    <p>{{ site_slogan }}. Conectamos pessoas aos melhores investimentos e lares de alto padrão no Rio de Janeiro.</p>
 
                     <!-- Social Links -->
                     <div class="footer-social">
@@ -330,7 +330,7 @@
 
             <div class="footer-bottom">
                 <p>&copy; 2026 {{ site_name }}. Todos os direitos reservados.</p>
-                <p class="footer-bottom-tagline">Imóveis de Alto Padrão em São Paulo</p>
+                <p class="footer-bottom-tagline">Imóveis de Alto Padrão no Rio de Janeiro</p>
             </div>
         </div>
     </footer>
