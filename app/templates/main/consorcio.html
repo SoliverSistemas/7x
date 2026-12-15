@@ -34,7 +34,6 @@
           <img src="{{ url_for('static', filename='img/consorcio/' ~ slug ~ '.png') }}" alt="{{ nome }}" loading="lazy" onerror="this.remove()">
           <span class="cons-logo-name">{{ nome }}</span>
         </div>
-        <span class="cons-admin-cta">Falar no WhatsApp &rarr;</span>
       </a>
       {% endfor %}
     </div>
@@ -115,11 +114,11 @@
 .cons-card:hover{border-color:var(--border-highlight);transform:translateY(-3px);box-shadow:var(--shadow-glow)}
 .cons-card h3{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0}
 .cons-sub{margin:.75rem 0 0;color:var(--text-secondary);font-size:.92rem}
-.cons-admin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-decoration:none;cursor:pointer}
-.cons-logo{height:120px;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-md);overflow:hidden}
-.cons-logo img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:var(--radius-md)}
+.cons-admin{display:block;padding:0;overflow:hidden;text-decoration:none;cursor:pointer}
+.cons-logo{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--bg-card)}
+.cons-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .cons-logo img+.cons-logo-name{display:none}
-.cons-logo-name{font-family:var(--font-heading);font-weight:700;font-size:1.15rem;color:#0f1012}
+.cons-logo-name{font-family:var(--font-heading);font-weight:700;font-size:1.15rem;color:var(--text-primary)}
 .cons-admin-cta{font-size:.8rem;font-weight:600;color:var(--primary);letter-spacing:.03em}
 .cons-about{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
 .cons-about h2{font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2.1rem);color:var(--text-primary);margin:.5rem 0 1rem}
