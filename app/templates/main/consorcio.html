@@ -24,19 +24,41 @@
     <div class="cons-head">
       <span class="cons-eyebrow">Administradoras</span>
       <h2>Parceiros de confiança</h2>
+      <p class="cons-sub">Clique na administradora e fale direto com a gente pelo WhatsApp.</p>
     </div>
     <div class="cons-grid cons-grid-4">
-      {% for nome in ['Âncora', 'Itaú', 'Rodobens', 'Santander'] %}
-      <div class="cons-card cons-admin">
-        <div class="cons-admin-mark">{{ nome[0] }}</div>
-        <h3>{{ nome }}</h3>
-      </div>
+      {% for nome, slug in [('Âncora','ancora'), ('Itaú','itau'), ('Rodobens','rodobens'), ('Santander','santander')] %}
+      <a class="cons-card cons-admin" target="_blank" rel="noopener"
+         href="https://wa.me/{{ whatsapp_number }}?text={{ ('Olá! Tenho interesse em consórcio ' ~ nome ~ '. Podem me passar mais informações?')|urlencode }}">
+        <div class="cons-logo">
+          <img src="{{ url_for('static', filename='img/consorcio/' ~ slug ~ '.png') }}" alt="{{ nome }}" loading="lazy" onerror="this.remove()">
+          <span class="cons-logo-name">{{ nome }}</span>
+        </div>
+        <span class="cons-admin-cta">Falar no WhatsApp &rarr;</span>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
 <section class="cons-section cons-section-alt">
+  <div class="cons-wrap cons-about">
+    <div>
+      <span class="cons-eyebrow">Sobre o consórcio</span>
+      <h2>Planejamento no lugar dos juros</h2>
+      <p>O consórcio é um grupo de pessoas que se une para adquirir bens, como imóveis e veículos. Todo mês, parte das cotas é contemplada por sorteio ou lance, e você recebe uma carta de crédito para comprar o que planejou.</p>
+      <p>Em vez de juros, há apenas a taxa de administração. É uma forma inteligente de construir patrimônio com disciplina e previsibilidade, e a 7X Patrimonial acompanha você em cada etapa.</p>
+    </div>
+    <ul class="cons-points">
+      <li><strong>Sem juros</strong><span>Você paga taxa de administração, não juros de financiamento.</span></li>
+      <li><strong>Contemplação</strong><span>Por sorteio ou por lance, conforme a sua estratégia.</span></li>
+      <li><strong>Carta de crédito</strong><span>Liberdade para escolher o imóvel ou bem que desejar.</span></li>
+      <li><strong>Cartas contempladas</strong><span>Compramos e vendemos cartas controladas com segurança.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cons-section">
   <div class="cons-wrap">
     <div class="cons-head">
       <span class="cons-eyebrow">Serviços</span>
@@ -92,8 +114,21 @@
 .cons-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem 1.5rem;transition:border-color .25s,transform .25s,box-shadow .25s}
 .cons-card:hover{border-color:var(--border-highlight);transform:translateY(-3px);box-shadow:var(--shadow-glow)}
 .cons-card h3{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-primary);margin:0}
-.cons-admin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem}
-.cons-admin-mark{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--primary);border:1px solid var(--border-highlight);background:rgba(201,172,119,.06)}
+.cons-sub{margin:.75rem 0 0;color:var(--text-secondary);font-size:.92rem}
+.cons-admin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-decoration:none;cursor:pointer}
+.cons-logo{height:120px;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-md);overflow:hidden}
+.cons-logo img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:var(--radius-md)}
+.cons-logo img+.cons-logo-name{display:none}
+.cons-logo-name{font-family:var(--font-heading);font-weight:700;font-size:1.15rem;color:#0f1012}
+.cons-admin-cta{font-size:.8rem;font-weight:600;color:var(--primary);letter-spacing:.03em}
+.cons-about{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.cons-about h2{font-family:var(--font-heading);font-size:clamp(1.5rem,4vw,2.1rem);color:var(--text-primary);margin:.5rem 0 1rem}
+.cons-about p{color:var(--text-secondary);line-height:1.75;font-size:.95rem;margin:0 0 1rem}
+.cons-points{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.cons-points li{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.25rem}
+.cons-points strong{color:var(--primary);font-family:var(--font-heading)}
+.cons-points span{color:var(--text-secondary);font-size:.88rem}
+@media(max-width:800px){.cons-about{grid-template-columns:1fr;gap:2rem}}
 .cons-service{display:flex;flex-direction:column;gap:.9rem}
 .cons-service p{margin:0;font-size:.92rem;line-height:1.7;color:var(--text-secondary)}
 .cons-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);border:1px solid var(--border-highlight);background:rgba(201,172,119,.06)}
